@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>AGREE — Carbonslate</title>
+<style>
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #f4f5f7;
+  background: #101114;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  border-bottom: 1px solid #292a30;
+}
+.brand { font-weight: 750; font-size: 19px; letter-spacing: -.6px; }
+.brand span { color: #8c99ff; }
+nav { display: flex; align-items: center; gap: 28px; }
+nav a { color: #a8a9b2; font-size: 14px; }
+nav a:hover { color: white; }
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 120px 28px 100px;
+  text-align: center;
+}
+.eyebrow {
+  color: #a1a9ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(54px, 9vw, 100px);
+  letter-spacing: -6px;
+  line-height: 1;
+  margin: 24px 0;
+}
+h1 span { color: #929eff; }
+.hero p {
+  color: #a7a8b1;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+  font-size: 17px;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.button {
+  padding: 14px 23px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  background: #929eff;
+  color: #101114;
+  transition: .2s;
+}
+.button:hover { background: #b1baff; transform: translateY(-2px); }
+.button.secondary {
+  color: white;
+  background: #24252b;
+  border: 1px solid #393a43;
+}
+.button.secondary:hover { background: #303139; }
+.preview {
+  max-width: 1000px;
+  margin: 0 auto 100px;
+  padding: 0 24px;
+}
+.mockup {
+  border: 1px solid #34353e;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #18191e;
+  display: grid;
+  grid-template-columns: 65px 190px 1fr;
+  min-height: 350px;
+  box-shadow: 0 30px 100px #0006;
+}
+.rail {
+  background: #121318;
+  padding: 20px 12px;
+  border-right: 1px solid #292a30;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  align-items: center;
+}
+.rail div {
+  width: 36px;
+  height: 36px;
+  background: #292a34;
+  border-radius: 10px;
+}
+.rail .selected { background: #929eff; }
+.channels {
+  padding: 24px 16px;
+  border-right: 1px solid #292a30;
+}
+.channels h3 { font-size: 13px; margin: 0 0 22px; }
+.channels p { color: #92939d; font-size: 12px; padding: 7px; }
+.channels .active { background: #292a34; color: white; border-radius: 5px; }
+.chat { padding: 25px; }
+.chat h3 { margin: 0; font-size: 15px; }
+.chat small { color: #898b95; }
+.message {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #5864a5;
+  flex-shrink: 0;
+}
+.message p { color: #b8b9c2; font-size: 13px; line-height: 1.6; margin: 6px 0; }
+.message strong { font-size: 13px; }
+.message small { margin-left: 8px; }
+.features {
+  padding: 80px 8%;
+  background: #17181d;
+}
+.section { max-width: 1050px; margin: auto; }
+.section h2 { font-size: 35px; letter-spacing: -1px; }
+.section > p { color: #999ba5; line-height: 1.7; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+.feature {
+  padding: 25px;
+  border: 1px solid #303139;
+  border-radius: 9px;
+  background: #1c1d23;
+}
+.feature h3 { font-size: 16px; }
+.feature p { font-size: 13px; color: #999ba5; line-height: 1.7; }
+.download {
+  text-align: center;
+  padding: 100px 24px;
+}
+.download h2 { font-size: 38px; }
+.download p { color: #a1a2ab; line-height: 1.7; }
+.download .button { display: inline-block; margin-top: 20px; }
+footer {
+  padding: 28px 8%;
+  border-top: 1px solid #292a30;
+  color: #858791;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+@media(max-width:700px) {
+  header { padding: 0 20px; }
+  nav { gap: 13px; }
+  nav a { font-size: 12px; }
+  .hero { padding-top: 90px; }
+  h1 { letter-spacing: -3px; }
+  .mockup { grid-template-columns: 48px 125px 1fr; }
+  .channels { padding: 15px 9px; }
+  .chat { padding: 15px 10px; }
+  .grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#">Carbonslate<span>.</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#download">Download</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="about">
+  <div class="eyebrow">A Carbonslate product</div>
+  <h1>Meet <span>AGREE.</span></h1>
+  <p>
+    A better place for companies to communicate.
+    Bring your organization together with channels,
+    conversations and collaboration in one workspace.
+  </p>
+  <div class="actions">
+    <a class="button" href="#download">Download AGREE</a>
+    <a class="button secondary" href="#features">Explore features</a>
+  </div>
+</section>
+
+<section class="preview">
+  <div class="mockup">
+    <div class="rail">
+      <div class="selected"></div>
+      <div></div><div></div><div></div>
+    </div>
+    <div class="channels">
+      <h3>Workspace</h3>
+      <p>Channels</p>
+      <p class="active"># general</p>
+      <p># announcements</p>
+      <p># engineering</p>
+      <p>Direct Messages</p>
+      <p>Alex Morgan</p>
+      <p>Sam Wilson</p>
+    </div>
+    <div class="chat">
+      <h3># general</h3>
+      <small>Company conversations</small>
+      <div class="message">
+        <div class="avatar"></div>
+        <div>
+          <strong>Alex Morgan</strong><small>10:42</small>
+          <p>Welcome to our company workspace!</p>
+        </div>
+      </div>
+      <div class="message">
+        <div class="avatar" style="background:#638b70"></div>
+        <div>
+          <strong>Sam Wilson</strong><small>10:45</small>
+          <p>Great to have everyone here. Let's get started.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="section">
+    <div class="eyebrow">Built for organizations</div>
+    <h2>Everything in one place.</h2>
+    <p>Communication tools designed around how companies work.</p>
+    <div class="grid">
+      <article class="feature">
+        <h3>Company Workspaces</h3>
+        <p>Give your organization its own dedicated digital headquarters.</p>
+      </article>
+      <article class="feature">
+        <h3>Channels</h3>
+        <p>Organize discussions by department, project and topic.</p>
+      </article>
+      <article class="feature">
+        <h3>Direct Messages</h3>
+        <p>Have private conversations with colleagues.</p>
+      </article>
+      <article class="feature">
+        <h3>Team Collaboration</h3>
+        <p>Bring employees together around shared work.</p>
+      </article>
+      <article class="feature">
+        <h3>Administration</h3>
+        <p>Manage members, roles and workspace permissions.</p>
+      </article>
+      <article class="feature">
+        <h3>Desktop Experience</h3>
+        <p>A dedicated application built with Electron.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="eyebrow">Carbonslate AGREE</div>
+  <h2>Bring your company together.</h2>
+  <p>
+    Get AGREE for your desktop.<br>
+    Company registration: ฿30 one-time fee.
+  </p>
+  <a class="button" id="downloadButton" href="#">
+    Download AGREE
+  </a>
+  <p id="downloadStatus" style="font-size:12px"></p>
+</section>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Carbonslate. All rights reserved.</span>
+  <span>AGREE — Company communication, together.</span>
+</footer>
+
+<script>
+const RELEASES_URL = "https://github.com/YOUR_USERNAME/agree/releases/latest";
+
+document.getElementById("downloadButton").href = RELEASES_URL;
+document.getElementById("downloadButton").target = "_blank";
+document.getElementById("downloadButton").rel = "noopener noreferrer";
+
+document.getElementById("downloadStatus").textContent =
+  "Downloads are provided through GitHub Releases.";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
