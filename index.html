@@ -1,320 +1,1589 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
-<title>AGREE — Carbonslate</title>
-<style>
-:root {
-  font-family: Inter, "Segoe UI", sans-serif;
-  color: #f4f5f7;
-  background: #101114;
-  font-synthesis: none;
-}
-* { box-sizing: border-box; }
-body { margin: 0; }
-a { color: inherit; text-decoration: none; }
-header {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 8%;
-  border-bottom: 1px solid #292a30;
-}
-.brand { font-weight: 750; font-size: 19px; letter-spacing: -.6px; }
-.brand span { color: #8c99ff; }
-nav { display: flex; align-items: center; gap: 28px; }
-nav a { color: #a8a9b2; font-size: 14px; }
-nav a:hover { color: white; }
-.hero {
-  max-width: 1100px;
-  margin: auto;
-  padding: 120px 28px 100px;
-  text-align: center;
-}
-.eyebrow {
-  color: #a1a9ff;
-  font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-h1 {
-  font-size: clamp(54px, 9vw, 100px);
-  letter-spacing: -6px;
-  line-height: 1;
-  margin: 24px 0;
-}
-h1 span { color: #929eff; }
-.hero p {
-  color: #a7a8b1;
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.8;
-  font-size: 17px;
-}
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 36px;
-  flex-wrap: wrap;
-}
-.button {
-  padding: 14px 23px;
-  border-radius: 7px;
-  font-size: 14px;
-  font-weight: 650;
-  background: #929eff;
-  color: #101114;
-  transition: .2s;
-}
-.button:hover { background: #b1baff; transform: translateY(-2px); }
-.button.secondary {
-  color: white;
-  background: #24252b;
-  border: 1px solid #393a43;
-}
-.button.secondary:hover { background: #303139; }
-.preview {
-  max-width: 1000px;
-  margin: 0 auto 100px;
-  padding: 0 24px;
-}
-.mockup {
-  border: 1px solid #34353e;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #18191e;
-  display: grid;
-  grid-template-columns: 65px 190px 1fr;
-  min-height: 350px;
-  box-shadow: 0 30px 100px #0006;
-}
-.rail {
-  background: #121318;
-  padding: 20px 12px;
-  border-right: 1px solid #292a30;
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-  align-items: center;
-}
-.rail div {
-  width: 36px;
-  height: 36px;
-  background: #292a34;
-  border-radius: 10px;
-}
-.rail .selected { background: #929eff; }
-.channels {
-  padding: 24px 16px;
-  border-right: 1px solid #292a30;
-}
-.channels h3 { font-size: 13px; margin: 0 0 22px; }
-.channels p { color: #92939d; font-size: 12px; padding: 7px; }
-.channels .active { background: #292a34; color: white; border-radius: 5px; }
-.chat { padding: 25px; }
-.chat h3 { margin: 0; font-size: 15px; }
-.chat small { color: #898b95; }
-.message {
-  margin-top: 32px;
-  display: flex;
-  gap: 12px;
-}
-.avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #5864a5;
-  flex-shrink: 0;
-}
-.message p { color: #b8b9c2; font-size: 13px; line-height: 1.6; margin: 6px 0; }
-.message strong { font-size: 13px; }
-.message small { margin-left: 8px; }
-.features {
-  padding: 80px 8%;
-  background: #17181d;
-}
-.section { max-width: 1050px; margin: auto; }
-.section h2 { font-size: 35px; letter-spacing: -1px; }
-.section > p { color: #999ba5; line-height: 1.7; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 40px;
-}
-.feature {
-  padding: 25px;
-  border: 1px solid #303139;
-  border-radius: 9px;
-  background: #1c1d23;
-}
-.feature h3 { font-size: 16px; }
-.feature p { font-size: 13px; color: #999ba5; line-height: 1.7; }
-.download {
-  text-align: center;
-  padding: 100px 24px;
-}
-.download h2 { font-size: 38px; }
-.download p { color: #a1a2ab; line-height: 1.7; }
-.download .button { display: inline-block; margin-top: 20px; }
-footer {
-  padding: 28px 8%;
-  border-top: 1px solid #292a30;
-  color: #858791;
-  font-size: 12px;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-}
-@media(max-width:700px) {
-  header { padding: 0 20px; }
-  nav { gap: 13px; }
-  nav a { font-size: 12px; }
-  .hero { padding-top: 90px; }
-  h1 { letter-spacing: -3px; }
-  .mockup { grid-template-columns: 48px 125px 1fr; }
-  .channels { padding: 15px 9px; }
-  .chat { padding: 15px 10px; }
-  .grid { grid-template-columns: 1fr; }
-  footer { flex-direction: column; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agree is a free workplace communication platform by Carbonslate. Bring your teams, conversations, and collaboration together.">
+    <title>Agree — Work together.</title>
+
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem("agree-theme") || "system";
+        } catch {}
+    </script>
+
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #ffffff;
+            --surface: #f5f7fa;
+            --surface-hover: #edf0f5;
+            --border: #dfe4eb;
+            --text: #101820;
+            --muted: #626d7c;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --header: rgba(255,255,255,.9);
+            --shadow: 0 8px 32px rgba(0,0,0,.06);
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #101419;
+            --surface: #181e26;
+            --surface-hover: #222a35;
+            --border: #2c3541;
+            --text: #f0f3f8;
+            --muted: #a0aaba;
+            --accent: #6495ff;
+            --accent-hover: #82a9ff;
+            --header: rgba(16,20,25,.9);
+            --shadow: 0 8px 32px rgba(0,0,0,.2);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root[data-theme="system"] {
+                color-scheme: dark;
+                --bg: #101419;
+                --surface: #181e26;
+                --surface-hover: #222a35;
+                --border: #2c3541;
+                --text: #f0f3f8;
+                --muted: #a0aaba;
+                --accent: #6495ff;
+                --accent-hover: #82a9ff;
+                --header: rgba(16,20,25,.9);
+                --shadow: 0 8px 32px rgba(0,0,0,.2);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+            transition: background .25s, color .25s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* Header */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--header);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            background: var(--accent);
+            color: white;
+            border-radius: 9px;
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* Theme selector */
+
+        .theme-wrapper {
+            position: relative;
+        }
+
+        .theme-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .theme-trigger:hover {
+            background: var(--surface-hover);
+        }
+
+        .theme-trigger svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .theme-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 160px;
+            padding: 5px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: .18s;
+        }
+
+        .theme-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .theme-option:hover,
+        .theme-option.selected {
+            background: var(--surface);
+        }
+
+        .theme-option.selected {
+            color: var(--accent);
+        }
+
+        .theme-option .check {
+            margin-left: auto;
+            opacity: 0;
+        }
+
+        .theme-option.selected .check {
+            opacity: 1;
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 100px 0;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 11px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22a06b;
+        }
+
+        h1 {
+            margin: 0 0 22px;
+            font-size: clamp(43px, 5vw, 66px);
+            font-weight: 680;
+            letter-spacing: -3px;
+            line-height: 1.1;
+            animation: appear .65s both;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 34px;
+            font-weight: 650;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        h3 {
+            margin: 0 0 10px;
+            font-size: 19px;
+            font-weight: 650;
+        }
+
+        .hero-description {
+            max-width: 500px;
+            margin: 0 0 30px;
+            color: var(--muted);
+            font-size: 18px;
+            animation: appear .65s .1s both;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            animation: appear .65s .2s both;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 21px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background .2s, transform .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .secondary:hover {
+            background: var(--surface-hover);
+        }
+
+        .hero-note {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Application preview */
+
+        .preview-wrapper {
+            position: relative;
+            perspective: 1200px;
+            animation: appear .8s .2s both;
+        }
+
+        .app-preview {
+            overflow: hidden;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transform: rotateY(-4deg) rotateX(2deg);
+        }
+
+        .preview-titlebar {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .preview-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .preview-title .brand-mark {
+            width: 23px;
+            height: 23px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 7px;
+        }
+
+        .window-controls span {
+            width: 9px;
+            height: 9px;
+            background: var(--border);
+            border-radius: 50%;
+        }
+
+        .preview-content {
+            display: grid;
+            grid-template-columns: 52px 155px 1fr;
+            min-height: 335px;
+        }
+
+        .preview-rail {
+            padding: 13px 0;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 14px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+        }
+
+        .rail-item {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            color: var(--muted);
+        }
+
+        .rail-item.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .rail-item svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .preview-sidebar {
+            padding: 16px 11px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+        }
+
+        .sidebar-heading {
+            margin-bottom: 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .sidebar-label {
+            margin: 15px 0 7px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-item {
+            padding: 6px 7px;
+            margin-bottom: 3px;
+            border-radius: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .sidebar-item.active {
+            background: var(--surface-hover);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .preview-chat {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 17px 14px;
+        }
+
+        .message {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 17px;
+        }
+
+        .avatar {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 7px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .avatar.green {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .avatar.purple {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .message-body {
+            min-width: 0;
+        }
+
+        .message-name {
+            margin-bottom: 3px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .message-time {
+            margin-left: 5px;
+            color: var(--muted);
+            font-size: 8px;
+            font-weight: 400;
+        }
+
+        .message-text {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .chat-input {
+            margin: 0 12px 12px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        /* Sections */
+
+        section {
+            padding: 85px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 42px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px 36px;
+        }
+
+        .feature {
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .feature-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 17px;
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--accent);
+        }
+
+        .feature-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Workspace section */
+
+        .workspace-section {
+            background: var(--surface);
+        }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .workspace-list {
+            display: grid;
+            gap: 17px;
+            margin-top: 26px;
+        }
+
+        .workspace-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .workspace-point svg {
+            margin-top: 3px;
+            color: var(--accent);
+        }
+
+        .workspace-point strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+
+        .workspace-point span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .workspace-visual {
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg);
+            box-shadow: var(--shadow);
+        }
+
+        .workspace-visual-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .workspace-symbol {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+        }
+
+        .workspace-visual-header strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .workspace-visual-header span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .member-list {
+            display: grid;
+            gap: 13px;
+            padding-top: 17px;
+        }
+
+        .member {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .member .avatar {
+            width: 30px;
+            height: 30px;
+        }
+
+        .member-status {
+            width: 7px;
+            height: 7px;
+            margin-left: auto;
+            border-radius: 50%;
+            background: #22a06b;
+        }
+
+        /* Getting started */
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .step {
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .step-number {
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .step p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Download */
+
+        .download-section {
+            text-align: center;
+            background: var(--surface);
+        }
+
+        .download-section .section-heading {
+            margin: 0 auto 28px;
+        }
+
+        .download-section .section-description {
+            max-width: 570px;
+            margin: auto;
+        }
+
+        .download-section .actions {
+            justify-content: center;
+            margin-top: 27px;
+        }
+
+        /* Footer */
+
+        footer {
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 23px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* Animations */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .6s, transform .6s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .hero-grid,
+            .workspace-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .preview-wrapper {
+                max-width: 650px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: min(100% - 32px, 1160px);
+            }
+
+            nav {
+                min-height: 65px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 0 0 13px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 65px 0;
+            }
+
+            h1 {
+                font-size: 45px;
+                letter-spacing: -2px;
+            }
+
+            h2 {
+                font-size: 29px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .features-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .preview-content {
+                grid-template-columns: 42px 110px 1fr;
+                min-height: 300px;
+            }
+
+            .preview-sidebar {
+                padding: 13px 7px;
+            }
+
+            .sidebar-item {
+                font-size: 9px;
+            }
+
+            .chat-messages {
+                padding: 12px 8px;
+            }
+
+            .message {
+                gap: 6px;
+            }
+
+            .message-text {
+                font-size: 9px;
+            }
+
+            .footer-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-links {
+                gap: 15px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-  <a class="brand" href="#">Carbonslate<span>.</span></a>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
-    <a href="#download">Download</a>
-  </nav>
-</header>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 
-<main>
-<section class="hero" id="about">
-  <div class="eyebrow">A Carbonslate product</div>
-  <h1>Meet <span>AGREE.</span></h1>
-  <p>
-    A better place for companies to communicate.
-    Bring your organization together with channels,
-    conversations and collaboration in one workspace.
-  </p>
-  <div class="actions">
-    <a class="button" href="#download">Download AGREE</a>
-    <a class="button secondary" href="#features">Explore features</a>
-  </div>
-</section>
+        <symbol id="sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
 
-<section class="preview">
-  <div class="mockup">
-    <div class="rail">
-      <div class="selected"></div>
-      <div></div><div></div><div></div>
-    </div>
-    <div class="channels">
-      <h3>Workspace</h3>
-      <p>Channels</p>
-      <p class="active"># general</p>
-      <p># announcements</p>
-      <p># engineering</p>
-      <p>Direct Messages</p>
-      <p>Alex Morgan</p>
-      <p>Sam Wilson</p>
-    </div>
-    <div class="chat">
-      <h3># general</h3>
-      <small>Company conversations</small>
-      <div class="message">
-        <div class="avatar"></div>
-        <div>
-          <strong>Alex Morgan</strong><small>10:42</small>
-          <p>Welcome to our company workspace!</p>
+        <symbol id="moon" viewBox="0 0 24 24">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="monitor" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M8 21h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="chevron" viewBox="0 0 24 24">
+            <path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="check" viewBox="0 0 24 24">
+            <path d="m5 12 5 5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="arrow" viewBox="0 0 24 24">
+            <path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="message" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="users" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M14 3.13a4 4 0 0 1 0 7.75M10 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" transform="translate(2 0)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="hash" viewBox="0 0 24 24">
+            <path d="M4 9h16M3 15h16M10 3 8 21m8-18-2 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="phone" viewBox="0 0 24 24">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7.1 10.3a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.9-.6l2.8.5a2 2 0 0 1 2.3 2.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <symbol id="file" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M14 2v6h6m-12 5h8m-8 4h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="bell" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+
+        <symbol id="building" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M9 21V9h6v12M7 7h2m6 0h2M7 12h1m8 0h1M7 16h1m8 0h1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        </symbol>
+
+        <symbol id="settings" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="m19.4 15 .1.1a2 2 0 1 1-2.8 2.8l-.1-.1a2 2 0 0 0-3.4 1.4v.3a2 2 0 1 1-4 0v-.2a2 2 0 0 0-3.4-1.5l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A2 2 0 0 0 1.6 12H1.5a2 2 0 1 1 0-4h.2a2 2 0 0 0 1.4-3.4L3 4.5a2 2 0 1 1 2.8-2.8l.1.1a2 2 0 0 0 3.4-1.4V.2a2 2 0 1 1 4 0v.2a2 2 0 0 0 3.4 1.5l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A2 2 0 0 0 21 8h.2a2 2 0 1 1 0 4H21a2 2 0 0 0-1.6 3Z" transform="translate(1 1) scale(.92)" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        </symbol>
+
+    </svg>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="#">
+                    <span class="brand-mark">A</span>
+                    Agree
+                </a>
+
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#workspaces">Workspaces</a>
+                    <a href="#getting-started">Get started</a>
+                    <a href="#download">Download</a>
+                </div>
+
+                <div class="theme-wrapper" id="theme-wrapper">
+                    <button class="theme-trigger" id="theme-trigger"
+                            aria-label="Change color theme"
+                            aria-expanded="false"
+                            aria-controls="theme-menu">
+                        <svg><use id="theme-icon" href="#monitor"/></svg>
+                        <span id="theme-label">System</span>
+                        <svg style="width:13px;height:13px">
+                            <use href="#chevron"/>
+                        </svg>
+                    </button>
+
+                    <div class="theme-menu" id="theme-menu">
+                        <button class="theme-option" data-theme-value="light">
+                            <svg><use href="#sun"/></svg>
+                            Light
+                            <svg class="check"><use href="#check"/></svg>
+                        </button>
+
+                        <button class="theme-option" data-theme-value="dark">
+                            <svg><use href="#moon"/></svg>
+                            Dark
+                            <svg class="check"><use href="#check"/></svg>
+                        </button>
+
+                        <button class="theme-option" data-theme-value="system">
+                            <svg><use href="#monitor"/></svg>
+                            System
+                            <svg class="check"><use href="#check"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </nav>
         </div>
-      </div>
-      <div class="message">
-        <div class="avatar" style="background:#638b70"></div>
-        <div>
-          <strong>Sam Wilson</strong><small>10:45</small>
-          <p>Great to have everyone here. Let's get started.</p>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        Free workplace communication
+                    </div>
+
+                    <h1>Work better together.</h1>
+
+                    <p class="hero-description">
+                        Agree brings your company's conversations,
+                        teams, and collaboration together in one
+                        simple workplace.
+                    </p>
+
+                    <div class="actions">
+                        <a href="#download" class="button primary">
+                            Get Agree
+                            <svg><use href="#arrow"/></svg>
+                        </a>
+
+                        <a href="#features" class="button secondary">
+                            Explore features
+                        </a>
+                    </div>
+
+                    <p class="hero-note">
+                        Free to download. Free to use. Built for teams.
+                    </p>
+                </div>
+
+                <!-- Application preview -->
+
+                <div class="preview-wrapper">
+                    <div class="app-preview">
+
+                        <div class="preview-titlebar">
+                            <div class="preview-title">
+                                <span class="brand-mark">A</span>
+                                Agree
+                            </div>
+
+                            <div class="window-controls">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="preview-content">
+
+                            <div class="preview-rail">
+                                <div class="rail-item active">
+                                    <svg><use href="#message"/></svg>
+                                </div>
+                                <div class="rail-item">
+                                    <svg><use href="#users"/></svg>
+                                </div>
+                                <div class="rail-item">
+                                    <svg><use href="#bell"/></svg>
+                                </div>
+                                <div class="rail-item">
+                                    <svg><use href="#settings"/></svg>
+                                </div>
+                            </div>
+
+                            <div class="preview-sidebar">
+                                <div class="sidebar-heading">Acme Studio</div>
+
+                                <div class="sidebar-label">Channels</div>
+                                <div class="sidebar-item active"># general</div>
+                                <div class="sidebar-item"># announcements</div>
+                                <div class="sidebar-item"># projects</div>
+                                <div class="sidebar-item"># random</div>
+
+                                <div class="sidebar-label">Direct messages</div>
+                                <div class="sidebar-item">Maya Chen</div>
+                                <div class="sidebar-item">Alex Morgan</div>
+                                <div class="sidebar-item">Design Team</div>
+                            </div>
+
+                            <div class="preview-chat">
+                                <div class="chat-header"># general</div>
+
+                                <div class="chat-messages">
+
+                                    <div class="message">
+                                        <div class="avatar">MC</div>
+                                        <div class="message-body">
+                                            <div class="message-name">
+                                                Maya Chen
+                                                <span class="message-time">10:24 AM</span>
+                                            </div>
+                                            <div class="message-text">
+                                                Good morning, everyone. I've
+                                                shared the latest project update.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="message">
+                                        <div class="avatar green">AM</div>
+                                        <div class="message-body">
+                                            <div class="message-name">
+                                                Alex Morgan
+                                                <span class="message-time">10:26 AM</span>
+                                            </div>
+                                            <div class="message-text">
+                                                Thanks! I'll take a look and
+                                                share my feedback shortly.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="message">
+                                        <div class="avatar purple">JD</div>
+                                        <div class="message-body">
+                                            <div class="message-name">
+                                                Jordan Davis
+                                                <span class="message-time">10:29 AM</span>
+                                            </div>
+                                            <div class="message-text">
+                                                Sounds good. Let's keep everything
+                                                in this channel.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="chat-input">
+                                    Message #general...
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features -->
+
+        <section id="features">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Everything your team needs.</h2>
+                    <p class="section-description">
+                        Keep conversations organized, stay connected,
+                        and bring your colleagues together.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+
+                    <div class="feature reveal">
+                        <div class="feature-icon">
+                            <svg><use href="#hash"/></svg>
+                        </div>
+                        <h3>Channels</h3>
+                        <p>
+                            Organize conversations around departments,
+                            projects, announcements, and everyday work.
+                        </p>
+                    </div>
+
+                    <div class="feature reveal">
+                        <div class="feature-icon">
+                            <svg><use href="#message"/></svg>
+                        </div>
+                        <h3>Direct messages</h3>
+                        <p>
+                            Have private one-to-one conversations
+                            and group discussions with colleagues.
+                        </p>
+                    </div>
+
+                    <div class="feature reveal">
+                        <div class="feature-icon">
+                            <svg><use href="#phone"/></svg>
+                        </div>
+                        <h3>Voice and video</h3>
+                        <p>
+                            Talk face-to-face, start calls, and
+                            connect with your team.
+                        </p>
+                    </div>
+
+                    <div class="feature reveal">
+                        <div class="feature-icon">
+                            <svg><use href="#file"/></svg>
+                        </div>
+                        <h3>File sharing</h3>
+                        <p>
+                            Share documents, images, and other
+                            files directly in conversations.
+                        </p>
+                    </div>
+
+                    <div class="feature reveal">
+                        <div class="feature-icon">
+                            <svg><use href="#users"/></svg>
+                        </div>
+                        <h3>Team management</h3>
+                        <p>
+                            Invite employees, organize members,
+                            and manage workspace permissions.
+                        </p>
+                    </div>
+
+                    <div class="feature reveal">
+                        <div class="feature-icon">
+                            <svg><use href="#bell"/></svg>
+                        </div>
+                        <h3>Notifications</h3>
+                        <p>
+                            Keep up with messages, mentions,
+                            and important team activity.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Workspaces -->
+
+        <section class="workspace-section" id="workspaces">
+            <div class="container workspace-grid">
+
+                <div class="reveal">
+                    <h2>Your company. Your workspace.</h2>
+
+                    <p class="section-description">
+                        Every company gets its own organized space.
+                        Bring your employees together and keep
+                        workplace conversations in one place.
+                    </p>
+
+                    <div class="workspace-list">
+
+                        <div class="workspace-point">
+                            <svg><use href="#check"/></svg>
+                            <div>
+                                <strong>Create a workspace</strong>
+                                <span>Set up a dedicated space for your company.</span>
+                            </div>
+                        </div>
+
+                        <div class="workspace-point">
+                            <svg><use href="#check"/></svg>
+                            <div>
+                                <strong>Invite your colleagues</strong>
+                                <span>Bring employees into your workspace.</span>
+                            </div>
+                        </div>
+
+                        <div class="workspace-point">
+                            <svg><use href="#check"/></svg>
+                            <div>
+                                <strong>Organize your conversations</strong>
+                                <span>Create channels for teams and projects.</span>
+                            </div>
+                        </div>
+
+                        <div class="workspace-point">
+                            <svg><use href="#check"/></svg>
+                            <div>
+                                <strong>Stay connected</strong>
+                                <span>Use channels, direct messages, and calls.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="workspace-visual reveal">
+
+                    <div class="workspace-visual-header">
+                        <div class="workspace-symbol">A</div>
+                        <div>
+                            <strong>Acme Studio</strong>
+                            <span>Company workspace</span>
+                        </div>
+                    </div>
+
+                    <div class="member-list">
+
+                        <div class="member">
+                            <div class="avatar">MC</div>
+                            Maya Chen
+                            <span class="member-status"></span>
+                        </div>
+
+                        <div class="member">
+                            <div class="avatar green">AM</div>
+                            Alex Morgan
+                            <span class="member-status"></span>
+                        </div>
+
+                        <div class="member">
+                            <div class="avatar purple">JD</div>
+                            Jordan Davis
+                            <span class="member-status"></span>
+                        </div>
+
+                        <div class="member">
+                            <div class="avatar">SL</div>
+                            Sam Lee
+                            <span class="member-status"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Getting started -->
+
+        <section id="getting-started">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Get started with Agree.</h2>
+                    <p class="section-description">
+                        Getting your team connected is simple.
+                    </p>
+                </div>
+
+                <div class="steps-grid">
+
+                    <div class="step reveal">
+                        <div class="step-number">01 / DOWNLOAD</div>
+                        <h3>Install Agree</h3>
+                        <p>
+                            Download the desktop application
+                            and install it on your computer.
+                        </p>
+                    </div>
+
+                    <div class="step reveal">
+                        <div class="step-number">02 / CREATE OR JOIN</div>
+                        <h3>Choose your workspace</h3>
+                        <p>
+                            Create a company workspace or join
+                            an existing one using an invitation.
+                        </p>
+                    </div>
+
+                    <div class="step reveal">
+                        <div class="step-number">03 / CONNECT</div>
+                        <h3>Bring your team together</h3>
+                        <p>
+                            Invite colleagues and start
+                            communicating with your team.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Download -->
+
+        <section class="download-section" id="download">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Bring your team together.</h2>
+                    <p class="section-description">
+                        Start communicating with Agree.
+                        Free to download and free to use.
+                    </p>
+                </div>
+
+                <div class="actions reveal">
+                    <!-- Replace these links with actual release URLs. -->
+                    <a href="#" class="button primary" id="download-exe">
+                        Download for Windows
+                        <svg><use href="#arrow"/></svg>
+                    </a>
+
+                    <a href="#" class="button secondary" id="download-msi">
+                        MSI installer
+                    </a>
+                </div>
+
+                <p class="hero-note">
+                    Windows desktop application
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+
+            <span>Agree. Developed by Carbonslate.</span>
+
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#workspaces">Workspaces</a>
+                <a href="#download">Download</a>
+                <a href="https://github.com/itsprompt"
+                   target="_blank"
+                   rel="noopener noreferrer">GitHub</a>
+            </div>
+
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </footer>
 
-<section class="features" id="features">
-  <div class="section">
-    <div class="eyebrow">Built for organizations</div>
-    <h2>Everything in one place.</h2>
-    <p>Communication tools designed around how companies work.</p>
-    <div class="grid">
-      <article class="feature">
-        <h3>Company Workspaces</h3>
-        <p>Give your organization its own dedicated digital headquarters.</p>
-      </article>
-      <article class="feature">
-        <h3>Channels</h3>
-        <p>Organize discussions by department, project and topic.</p>
-      </article>
-      <article class="feature">
-        <h3>Direct Messages</h3>
-        <p>Have private conversations with colleagues.</p>
-      </article>
-      <article class="feature">
-        <h3>Team Collaboration</h3>
-        <p>Bring employees together around shared work.</p>
-      </article>
-      <article class="feature">
-        <h3>Administration</h3>
-        <p>Manage members, roles and workspace permissions.</p>
-      </article>
-      <article class="feature">
-        <h3>Desktop Experience</h3>
-        <p>A dedicated application built with Electron.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <script>
+        // Theme management
 
-<section class="download" id="download">
-  <div class="eyebrow">Carbonslate AGREE</div>
-  <h2>Bring your company together.</h2>
-  <p>
-    Get AGREE for your desktop.<br>
-    Company registration: ฿30 one-time fee.
-  </p>
-  <a class="button" id="downloadButton" href="#">
-    Download AGREE
-  </a>
-  <p id="downloadStatus" style="font-size:12px"></p>
-</section>
-</main>
+        const root = document.documentElement;
+        const themeTrigger = document.getElementById("theme-trigger");
+        const themeMenu = document.getElementById("theme-menu");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeLabel = document.getElementById("theme-label");
 
-<footer>
-  <span>© <span id="year"></span> Carbonslate. All rights reserved.</span>
-  <span>AGREE — Company communication, together.</span>
-</footer>
+        const themes = {
+            light: {
+                label: "Light",
+                icon: "#sun"
+            },
+            dark: {
+                label: "Dark",
+                icon: "#moon"
+            },
+            system: {
+                label: "System",
+                icon: "#monitor"
+            }
+        };
 
-<script>
-const RELEASES_URL = "https://github.com/Carbonslate/agree/releases/latest";
+        function setTheme(theme) {
+            if (!Object.hasOwn(themes, theme)) {
+                theme = "system";
+            }
 
-document.getElementById("downloadButton").href = RELEASES_URL;
-document.getElementById("downloadButton").target = "_blank";
-document.getElementById("downloadButton").rel = "noopener noreferrer";
+            root.dataset.theme = theme;
 
-document.getElementById("downloadStatus").textContent =
-  "Downloads are provided through GitHub Releases.";
+            try {
+                localStorage.setItem("agree-theme", theme);
+            } catch {}
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
+            themeIcon.setAttribute("href", themes[theme].icon);
+            themeLabel.textContent = themes[theme].label;
+
+            document.querySelectorAll(".theme-option").forEach(option => {
+                const selected = option.dataset.themeValue === theme;
+
+                option.classList.toggle("selected", selected);
+                option.setAttribute("aria-pressed", String(selected));
+            });
+        }
+
+        function toggleThemeMenu(force) {
+            const open = typeof force === "boolean"
+                ? force
+                : !themeMenu.classList.contains("open");
+
+            themeMenu.classList.toggle("open", open);
+            themeTrigger.setAttribute("aria-expanded", String(open));
+        }
+
+        themeTrigger.addEventListener("click", () => {
+            toggleThemeMenu();
+        });
+
+        document.querySelectorAll(".theme-option").forEach(option => {
+            option.addEventListener("click", () => {
+                setTheme(option.dataset.themeValue);
+                toggleThemeMenu(false);
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (!document.getElementById("theme-wrapper").contains(event.target)) {
+                toggleThemeMenu(false);
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                toggleThemeMenu(false);
+            }
+        });
+
+        setTheme(root.dataset.theme || "system");
+
+        // Reveal animations
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(element => observer.observe(element));
+
+        } else {
+            revealElements.forEach(element => {
+                element.classList.add("visible");
+            });
+        }
+    </script>
 
 </body>
 </html>
